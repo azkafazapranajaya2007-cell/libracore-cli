@@ -82,6 +82,17 @@ class TestLibraryEngine(unittest.TestCase):
             self.engine.set_bookmark("BK-001", 0, "Invalid page")
         self.assertEqual(str(ctx_page.exception), "INVALID_PAGE")
 
+def test_csv_exports(self):
+        with self.assertRaises(LibraryException) as ctx_empty:
+            self.engine.export_history_csv(output_dir=self.temp_dir.name)
+        self.assertEqual(str(ctx_empty.exception), "NO_HISTORY_TO_EXPORT")
+
+        catalog_csv = self.engine.export_catalog_csv(output_dir=self.temp_dir.name)
+        self.assertTrue(os.path.exists(catalog_csv))
+
+        self.engine.borrow_or_read_book("BK-001")
+        history_csv = self.engine.export_history_csv(output_dir=self.temp_dir.name)
+        self.assertTrue(os.path.exists(history_csv))
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

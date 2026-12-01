@@ -35,7 +35,8 @@ TEXTS = {
             "4. Delete Book",
             "5. Search Books",
             "6. Filter by Category",
-            "7. Switch Language (EN <-> ID)",
+            "7. Export Catalog Report (CSV)",
+            "8. Switch Language (EN <-> ID)",
             "0. Back to Main Portal"
         ],
         "user_title": "USER PORTAL — DIGITAL LIBRARY",
@@ -49,7 +50,8 @@ TEXTS = {
             "7. View My Favorites",
             "8. View My Bookmarks",
             "9. View Reading History",
-            "10. Switch Language (EN <-> ID)",
+            "10. Export Reading History (CSV)",
+            "11. Switch Language (EN <-> ID)",
             "0. Back to Main Portal"
         ],
         "col_id": "ID",
@@ -77,6 +79,7 @@ TEXTS = {
         "succ_fav_add": "Added to your Favorites!",
         "succ_fav_rem": "Removed from your Favorites.",
         "succ_bm": "Bookmark saved successfully!",
+        "succ_export": "Report successfully exported to:",
         "hist_title": "READING & BORROW HISTORY",
         "fav_title": "MY FAVORITE BOOKS",
         "bm_title": "MY READING BOOKMARKS",
@@ -89,6 +92,7 @@ TEXTS = {
         "err_BOOK_NOT_FOUND": "Not Found: No book exists with that ID.",
         "err_OUT_OF_STOCK": "Unavailable: This book is currently out of stock.",
         "err_INVALID_PAGE": "Validation Error: Page number must be greater than 0.",
+        "err_NO_HISTORY_TO_EXPORT": "Export Failed: Your reading history is currently empty.",
         "press_enter": "\nPress [Enter] to continue...",
         "goodbye": "Thank you for using LibraCore CLI. Goodbye!"
     },
@@ -113,7 +117,8 @@ TEXTS = {
             "4. Hapus Buku",
             "5. Cari Buku",
             "6. Filter Berdasarkan Kategori",
-            "7. Ganti Bahasa / Switch Language (ID <-> EN)",
+            "7. Ekspor Laporan Katalog (CSV)",
+            "8. Ganti Bahasa / Switch Language (ID <-> EN)",
             "0. Kembali ke Portal Utama"
         ],
         "user_title": "PORTAL USER — PERPUSTAKAAN DIGITAL",
@@ -127,7 +132,8 @@ TEXTS = {
             "7. Lihat Daftar Favorit Saya",
             "8. Lihat Daftar Bookmark Saya",
             "9. Lihat Riwayat Baca / Pinjam",
-            "10. Ganti Bahasa / Switch Language (ID <-> EN)",
+            "10. Ekspor Riwayat Baca (CSV)",
+            "11. Ganti Bahasa / Switch Language (ID <-> EN)",
             "0. Kembali ke Portal Utama"
         ],
         "col_id": "ID",
@@ -155,6 +161,7 @@ TEXTS = {
         "succ_fav_add": "Ditambahkan ke daftar Favorit!",
         "succ_fav_rem": "Dihapus dari daftar Favorit.",
         "succ_bm": "Bookmark berhasil disimpan!",
+        "succ_export": "Laporan berhasil diekspor ke:",
         "hist_title": "RIWAYAT PEMINJAMAN & BACA",
         "fav_title": "DAFTAR BUKU FAVORIT SAYA",
         "bm_title": "DAFTAR BOOKMARK SAYA",
@@ -167,6 +174,7 @@ TEXTS = {
         "err_BOOK_NOT_FOUND": "Tidak Ditemukan: ID buku tersebut tidak ada di sistem.",
         "err_OUT_OF_STOCK": "Stok Habis: Buku ini sedang tidak tersedia.",
         "err_INVALID_PAGE": "Error Validasi: Nomor halaman harus lebih dari 0.",
+        "err_NO_HISTORY_TO_EXPORT": "Gagal Ekspor: Riwayat baca Anda masih kosong.",
         "press_enter": "\nTekan [Enter] untuk melanjutkan...",
         "goodbye": "Terima kasih telah menggunakan LibraCore CLI. Sampai jumpa!"
     }
@@ -320,6 +328,11 @@ class CLIApp:
                     self.filter_view(self.t("admin_title"))
 
                 elif choice == "7":
+                    path = self.engine.export_catalog_csv()
+                    print(f"\n{GREEN}{self.t('succ_export')} {CYAN}{path}{RESET}")
+                    self.pause()
+
+                elif choice == "8":
                     self.switch_language()
 
                 elif choice == "0":
@@ -411,6 +424,11 @@ class CLIApp:
                     self.pause()
 
                 elif choice == "10":
+                    path = self.engine.export_history_csv()
+                    print(f"\n{GREEN}{self.t('succ_export')} {CYAN}{path}{RESET}")
+                    self.pause()
+
+                elif choice == "11":
                     self.switch_language()
 
                 elif choice == "0":

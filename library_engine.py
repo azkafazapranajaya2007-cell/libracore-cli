@@ -1,5 +1,9 @@
+import csv
+import os
 from datetime import datetime
 from storage import load_database, save_database
+
+EXPORT_DIR = "exports"
 
 
 class LibraryException(Exception):
@@ -174,3 +178,32 @@ class LibrarySystem:
 
     def get_history_list(self) -> list:
         return self.user_data["history"]
+
+    # --- REPORTING: CSV EXPORTS ---
+    def export_catalog_csv(self, output_dir: str = EXPORT_DIR) -> str:
+        os.makedirs(output_dir, exist_ok=True)
+        filename = f"catalog_report_{datetime.now().strftime('%Y%m%d_%H%M%S')}.csv"
+        filepath = os.path.join(output_dir, filename)
+
+        with open(filepath, "w", newline="", encoding="utf-8") as f:
+            writer = csv.DictWriter(
+                f,
+                fieldnames=["id", "title", "author", "category", "year", "stock", "description"]
+            )
+            writer.writeheader()
+            writer.writerows(self.books)
+        return filepath
+
+    def export_history_csv(self, output_dir: str = EXPORT_DIR) -> str:
+        if not self.user_data["history"]:
+            raise LibraryException("NO_HISTORY_TO_EXPORT")
+
+        os.makedirs(output_dir, exist_ok=True)
+        filename = f"reading_history_{datetime.now().strftime('%Y%m%d_%H%M%S')}.csv"
+        filepath = os.path.join(output_dir, filename)
+
+        with open(filepath, "w", newline="", encoding="utf-8") as f:
+            writer = csv.DictWriter(f, fieldnames=["book_id", "title", "timestamp"])
+            writer.writeheader()
+            writer.writerows(self.user_data["history"])
+        return filepath
